@@ -176,3 +176,53 @@ Requires(meta, verify): coreutils
       (qualifier))
     (dependency
       (word))))
+
+===============================================================================
+Dependencies (qualifiers on weak dependencies and OrderWithRequires)
+===============================================================================
+
+Recommends(meta): bash-completion
+Suggests(pre,post): foo
+Supplements(verify): bar
+Enhances(meta): baz
+OrderWithRequires(post): firewalld
+OrderWithRequires: systemd
+Recommends: plain
+
+-------------------------------------------------------------------------------
+
+(spec
+  (preamble_tag
+    (dependency_tag
+      (qualifier))
+    (dependency
+      (word)))
+  (preamble_tag
+    (dependency_tag
+      (qualifier)
+      (qualifier))
+    (dependency
+      (word)))
+  (preamble_tag
+    (dependency_tag
+      (qualifier))
+    (dependency
+      (word)))
+  (preamble_tag
+    (dependency_tag
+      (qualifier))
+    (dependency
+      (word)))
+  (preamble_tag
+    (dependency_tag
+      (qualifier))
+    (dependency
+      (word)))
+  (preamble_tag
+    (dependency_tag)
+    (dependency
+      (word)))
+  (preamble_tag
+    (dependency_tag)
+    (dependency
+      (word))))

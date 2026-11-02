@@ -1784,9 +1784,15 @@ module.exports = grammar({
         _requires_tag: ($) =>
             choice(
                 // Requires with qualifiers: Requires(post):, Requires(pre,postun):
-                // Use token.immediate('(') to require paren immediately after Requires
+                // OrderWithRequires takes the same qualifiers: OrderWithRequires(post):
+                // Use token.immediate('(') to require paren immediately after the tag
                 seq(
-                    token(seq('Requires', token.immediate('('))),
+                    token(
+                        seq(
+                            choice('Requires', 'OrderWithRequires'),
+                            token.immediate('(')
+                        )
+                    ),
                     commaSep1($.qualifier),
                     '):'
                 ),
@@ -1797,9 +1803,33 @@ module.exports = grammar({
             ),
 
         // Weak dependency tags: Recommends, Suggests, Supplements, Enhances
-        // These also support full boolean dependency syntax
-        _weak_requires_tag: (_) =>
-            tagWithColon('Recommends', 'Suggests', 'Supplements', 'Enhances'),
+        // These also support full boolean dependency syntax and qualifiers
+        _weak_requires_tag: ($) =>
+            choice(
+                // With qualifiers: Recommends(meta):, Suggests(pre,post):
+                seq(
+                    token(
+                        seq(
+                            choice(
+                                'Recommends',
+                                'Suggests',
+                                'Supplements',
+                                'Enhances'
+                            ),
+                            token.immediate('(')
+                        )
+                    ),
+                    commaSep1($.qualifier),
+                    '):'
+                ),
+                // Without qualifier: Recommends:
+                tagWithColon(
+                    'Recommends',
+                    'Suggests',
+                    'Supplements',
+                    'Enhances'
+                )
+            ),
 
         // Conflict/Obsolete tags: Conflicts, BuildConflicts, Obsoletes
         // These do NOT support boolean expressions - only simple versioned deps

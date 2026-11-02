@@ -5362,8 +5362,17 @@
                 "type": "SEQ",
                 "members": [
                   {
-                    "type": "STRING",
-                    "value": "Requires"
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": "Requires"
+                      },
+                      {
+                        "type": "STRING",
+                        "value": "OrderWithRequires"
+                      }
+                    ]
                   },
                   {
                     "type": "IMMEDIATE_TOKEN",
@@ -5441,37 +5450,112 @@
       ]
     },
     "_weak_requires_tag": {
-      "type": "TOKEN",
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "CHOICE",
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "TOKEN",
+              "content": {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": "Recommends"
+                      },
+                      {
+                        "type": "STRING",
+                        "value": "Suggests"
+                      },
+                      {
+                        "type": "STRING",
+                        "value": "Supplements"
+                      },
+                      {
+                        "type": "STRING",
+                        "value": "Enhances"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "IMMEDIATE_TOKEN",
+                    "content": {
+                      "type": "STRING",
+                      "value": "("
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "qualifier"
+                },
+                {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "SEQ",
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": ","
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "qualifier"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "type": "STRING",
+              "value": "):"
+            }
+          ]
+        },
+        {
+          "type": "TOKEN",
+          "content": {
+            "type": "SEQ",
             "members": [
               {
-                "type": "STRING",
-                "value": "Recommends"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "Recommends"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "Suggests"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "Supplements"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "Enhances"
+                  }
+                ]
               },
               {
                 "type": "STRING",
-                "value": "Suggests"
-              },
-              {
-                "type": "STRING",
-                "value": "Supplements"
-              },
-              {
-                "type": "STRING",
-                "value": "Enhances"
+                "value": ":"
               }
             ]
-          },
-          {
-            "type": "STRING",
-            "value": ":"
           }
-        ]
-      }
+        }
+      ]
     },
     "_conflicts_tag": {
       "type": "TOKEN",
