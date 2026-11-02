@@ -5376,8 +5376,29 @@
               }
             },
             {
-              "type": "SYMBOL",
-              "name": "qualifier"
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "qualifier"
+                },
+                {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "SEQ",
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": ","
+                      },
+                      {
+                        "type": "SYMBOL",
+                        "name": "qualifier"
+                      }
+                    ]
+                  }
+                }
+              ]
             },
             {
               "type": "STRING",

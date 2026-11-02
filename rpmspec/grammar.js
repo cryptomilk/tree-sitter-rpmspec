@@ -1783,11 +1783,11 @@ module.exports = grammar({
         // Colon is included in token to prevent matching in text content
         _requires_tag: ($) =>
             choice(
-                // Requires with qualifier: Requires(post):
+                // Requires with qualifiers: Requires(post):, Requires(pre,postun):
                 // Use token.immediate('(') to require paren immediately after Requires
                 seq(
                     token(seq('Requires', token.immediate('('))),
-                    $.qualifier,
+                    commaSep1($.qualifier),
                     '):'
                 ),
                 // Requires without qualifier: Requires:

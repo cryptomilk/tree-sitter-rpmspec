@@ -153,3 +153,26 @@ Provides: npm(%{pkgname}) = %{version}
           (identifier)))
       version: (macro_expansion
         (identifier)))))
+
+===============================================================================
+Dependencies (multiple qualifiers)
+===============================================================================
+
+Requires(pre,postun): systemd
+Requires(meta, verify): coreutils
+
+-------------------------------------------------------------------------------
+
+(spec
+  (preamble_tag
+    (dependency_tag
+      (qualifier)
+      (qualifier))
+    (dependency
+      (word)))
+  (preamble_tag
+    (dependency_tag
+      (qualifier)
+      (qualifier))
+    (dependency
+      (word))))
