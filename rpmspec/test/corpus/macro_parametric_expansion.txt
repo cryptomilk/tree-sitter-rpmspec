@@ -216,3 +216,157 @@ KCFLAGS="-fno-pie -fdebug-prefix-map=$(%python3 -c '%find_vmlinux_h')"
         (macro_simple_expansion
           (simple_macro))
         (script_content)))))
+
+===============================================================================
+Macro option reference (flag and value)
+===============================================================================
+
+%define opt(ab:) %{-a} %{-b*}
+
+-------------------------------------------------------------------------------
+
+(spec
+  (macro_definition
+    (identifier)
+    (parametric_options)
+    (macro_expansion
+      (macro_option))
+    (macro_expansion
+      (macro_option))))
+
+===============================================================================
+Macro option reference (with value)
+===============================================================================
+
+%define opt(ab:) %{-a:has-a} %{!-a:no-a}
+
+-------------------------------------------------------------------------------
+
+(spec
+  (macro_definition
+    (identifier)
+    (parametric_options)
+    (macro_expansion
+      (macro_option)
+      (text
+        (text_content)))
+    (macro_expansion
+      (negation_operator)
+      (macro_option)
+      (text
+        (text_content)))))
+
+===============================================================================
+Macro option reference (conditional)
+===============================================================================
+
+%define opt(ab:) %{?-b} %{?-b:has-b} %{!?-b:no-b}
+
+-------------------------------------------------------------------------------
+
+(spec
+  (macro_definition
+    (identifier)
+    (parametric_options)
+    (macro_expansion
+      (conditional_expansion
+        (macro_option)))
+    (macro_expansion
+      (conditional_expansion
+        (macro_option)
+        (text
+          (text_content))))
+    (macro_expansion
+      (conditional_expansion
+        (negation_operator)
+        (macro_option)
+        (text
+          (text_content))))))
+
+===============================================================================
+Macro option reference (brace-less)
+===============================================================================
+
+%define opt(ab:) %-a %-b*
+
+-------------------------------------------------------------------------------
+
+(spec
+  (macro_definition
+    (identifier)
+    (parametric_options)
+    (macro_simple_expansion
+      (macro_option))
+    (macro_simple_expansion
+      (macro_option))))
+
+===============================================================================
+Macro option reference (nested)
+===============================================================================
+
+%define opt(ab:) %{-a:--with-a %{-b:--b=%{-b*}}}
+
+-------------------------------------------------------------------------------
+
+(spec
+  (macro_definition
+    (identifier)
+    (parametric_options)
+    (macro_expansion
+      (macro_option)
+      (text
+        (text_content)
+        (macro_expansion
+          (macro_option)
+          (text
+            (text_content)
+            (macro_expansion
+              (macro_option))))))))
+
+===============================================================================
+Macro option reference (as macro arguments)
+===============================================================================
+
+%global x %{__cargo_parse_opts %{-n} %{-a} %{-f:-f%{-f*}}}
+
+-------------------------------------------------------------------------------
+
+(spec
+  (macro_definition
+    (identifier)
+    (macro_expansion
+      (identifier)
+      (macro_expansion
+        (macro_option))
+      (macro_expansion
+        (macro_option))
+      (macro_expansion
+        (macro_option)
+        (text
+          (text_content)
+          (macro_expansion
+            (macro_option)))))))
+
+===============================================================================
+Macro option reference (in scriptlet)
+===============================================================================
+
+%build
+%{-a:has-a}
+printf "%-10s" a
+
+-------------------------------------------------------------------------------
+
+(spec
+  (build_scriptlet
+    (section_build)
+    (script_block
+      (script_line
+        (macro_expansion
+          (macro_option)
+          (text
+            (text_content))))
+      (script_line
+        (script_content)
+        (script_content)
+        (script_content)))))

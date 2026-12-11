@@ -1311,6 +1311,10 @@
           {
             "type": "identifier",
             "named": true
+          },
+          {
+            "type": "macro_option",
+            "named": true
           }
         ]
       },
@@ -3639,6 +3643,52 @@
           }
         ]
       },
+      "condition": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "macro_option",
+            "named": true
+          }
+        ]
+      },
+      "consequence": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "macro_definition",
+            "named": true
+          },
+          {
+            "type": "macro_expansion",
+            "named": true
+          },
+          {
+            "type": "macro_simple_expansion",
+            "named": true
+          },
+          {
+            "type": "macro_undefinition",
+            "named": true
+          },
+          {
+            "type": "text",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "negation_operator",
+            "named": true
+          }
+        ]
+      },
       "option": {
         "multiple": true,
         "required": false,
@@ -4024,6 +4074,10 @@
         },
         {
           "type": "escaped_percent",
+          "named": true
+        },
+        {
+          "type": "macro_option",
           "named": true
         },
         {

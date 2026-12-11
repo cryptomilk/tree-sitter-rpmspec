@@ -471,7 +471,9 @@ module.exports = grammar({
                         $.conditional_expansion
                     )
                 ),
-                seq('%', $.escaped_percent) // %% - escaped percent
+                seq('%', $.escaped_percent), // %% - escaped percent
+                // %-f, %-f* - option references inside parametric macros
+                seq('%', alias(token.immediate(/-[a-zA-Z]\*?/), $.macro_option))
             ),
 
         // Parametric macro invocation: %name [options] [arguments]
@@ -545,6 +547,10 @@ module.exports = grammar({
         // Example: %mymacro -x -- arg1 arg2 (-- ends option parsing)
         // Match '-- ' to distinguish from --long-option arguments
         macro_option_terminator: (_) => token(prec(1, /-- /)),
+
+        // Option references inside parametric macro bodies: %{-f}, %{-f*}
+        // -f expands to the flag itself, -f* to the flag's argument
+        _macro_option_reference: (_) => token(prec(1, /-[a-zA-Z]\*?/)),
 
         // Special macro variables for RPM scriptlets and build context
         // Used inside braced macros: %{*}, %{#}, %{0}, etc.
@@ -791,6 +797,27 @@ module.exports = grammar({
                     ),
                     optional(seq(optional(':'), $.string))
                 ),
+                // Option references in parametric macros:
+                // %{-f}, %{-f*}, %{-f:value}, %{!-f:value}
+                // The value uses the same rule as %{?name:value} so it stops at '}'
+                seq(
+                    optional(
+                        field(
+                            'operator',
+                            alias(token.immediate('!'), $.negation_operator)
+                        )
+                    ),
+                    field(
+                        'condition',
+                        alias($._macro_option_reference, $.macro_option)
+                    ),
+                    optional(
+                        seq(
+                            ':',
+                            field('consequence', $._conditional_consequence)
+                        )
+                    )
+                ),
                 // %{<name> [options] [arguments]}
                 // After --, only arguments are allowed (no more options or terminators)
                 seq(
@@ -847,7 +874,14 @@ module.exports = grammar({
                         ),
                         token.immediate('?')
                     ),
-                    field('condition', alias($.macro_name, $.identifier)),
+                    field(
+                        'condition',
+                        choice(
+                            alias($.macro_name, $.identifier),
+                            // %{?-f:...} - option references in parametric macros
+                            alias($._macro_option_reference, $.macro_option)
+                        )
+                    ),
                     optional(
                         seq(
                             ':',
