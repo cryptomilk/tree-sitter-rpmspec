@@ -159,7 +159,6 @@ static const char *const KEYWORDS[] = {
     "error",
     "expand",
     "getenv",
-    "getncpus",
     "len",
     "lower",
     "macrobody",
@@ -168,7 +167,6 @@ static const char *const KEYWORDS[] = {
     "shescape",
     "shrink",
     "upper",
-    "verbose",
     "warn",
     /* Builtin path macros */
     "basename",
@@ -184,11 +182,10 @@ static const char *const KEYWORDS[] = {
     "gsub",
     "sub",
     "rep",
-    /* Builtin standalone macros */
+    /* Builtin standalone macros
+     * dump, trace, rpmversion, getncpus and verbose are left out on purpose:
+     * they work without arguments, so %dump on its own is a simple macro */
     "dnl",
-    "dump",
-    "rpmversion",
-    "trace",
     /* Other builtins */
     "expr",
     "lua",

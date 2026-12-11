@@ -85,3 +85,33 @@ Macro Builtin Standalone (dnl colon syntax)
   (macro_expansion
     (builtin)
     argument: (word)))
+
+===============================================================================
+Macro Builtin Standalone (without braces)
+===============================================================================
+
+%dump
+%trace
+%global v %rpmversion
+%global n %getncpus
+%global b %verbose
+
+-------------------------------------------------------------------------------
+
+(spec
+  (macro_simple_expansion
+    (simple_macro))
+  (macro_simple_expansion
+    (simple_macro))
+  (macro_definition
+    name: (identifier)
+    value: (macro_simple_expansion
+      (simple_macro)))
+  (macro_definition
+    name: (identifier)
+    value: (macro_simple_expansion
+      (simple_macro)))
+  (macro_definition
+    name: (identifier)
+    value: (macro_simple_expansion
+      (simple_macro))))
