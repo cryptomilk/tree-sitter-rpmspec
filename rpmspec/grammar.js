@@ -2338,12 +2338,17 @@ module.exports = grammar({
                     '%description',
                     optional(seq('-l', field('locale', $.locale))),
                     optional(
-                        seq(
-                            optional('-n'),
-                            field('name', $._package_name) // Package name (stops at whitespace)
+                        choice(
+                            seq(
+                                optional('-n'),
+                                field('name', $._package_name), // Package name (stops at whitespace)
+                                // Inline text after a name needs a space before it,
+                                // so -n python3-%{name} keeps %{name} in the name
+                                optional(seq(token.immediate(BLANK), $.text))
+                            ),
+                            $.text // Inline text without a name
                         )
                     ),
-                    optional($.text), // Optional inline text on same line
                     /\n/,
                     optional($._description_content) // Multi-line content with conditionals
                 )

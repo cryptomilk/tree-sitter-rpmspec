@@ -315,3 +315,31 @@ Description (with locale and explicit name)
       (identifier))
     (text
       (text_content))))
+
+===============================================================================
+Description (macro joined to the package name)
+===============================================================================
+
+%description -n python3-%{name}
+Python bindings.
+
+%description -n %{crate} %{_description}
+Inline text after a space.
+
+-------------------------------------------------------------------------------
+
+(spec
+  (description
+    name: (identifier)
+    name: (macro_expansion
+      (identifier))
+    (text
+      (text_content)))
+  (description
+    name: (macro_expansion
+      (identifier))
+    (text
+      (macro_expansion
+        (identifier)))
+    (text
+      (text_content))))
