@@ -4838,80 +4838,80 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "STRING",
-                "value": "AutoProv"
+                "type": "PATTERN",
+                "value": "[aA][uU][tT][oO][pP][rR][oO][vV]"
               },
               {
-                "type": "STRING",
-                "value": "AutoReq"
+                "type": "PATTERN",
+                "value": "[aA][uU][tT][oO][rR][eE][qQ]"
               },
               {
-                "type": "STRING",
-                "value": "AutoReqProv"
+                "type": "PATTERN",
+                "value": "[aA][uU][tT][oO][rR][eE][qQ][pP][rR][oO][vV]"
               },
               {
-                "type": "STRING",
-                "value": "Name"
+                "type": "PATTERN",
+                "value": "[nN][aA][mM][eE]"
               },
               {
-                "type": "STRING",
-                "value": "Version"
+                "type": "PATTERN",
+                "value": "[vV][eE][rR][sS][iI][oO][nN]"
               },
               {
-                "type": "STRING",
-                "value": "Release"
+                "type": "PATTERN",
+                "value": "[rR][eE][lL][eE][aA][sS][eE]"
               },
               {
-                "type": "STRING",
-                "value": "Epoch"
+                "type": "PATTERN",
+                "value": "[eE][pP][oO][cC][hH]"
               },
               {
-                "type": "STRING",
-                "value": "License"
+                "type": "PATTERN",
+                "value": "[lL][iI][cC][eE][nN][sS][eE]"
               },
               {
-                "type": "STRING",
-                "value": "Packager"
+                "type": "PATTERN",
+                "value": "[pP][aA][cC][kK][aA][gG][eE][rR]"
               },
               {
-                "type": "STRING",
-                "value": "Vendor"
+                "type": "PATTERN",
+                "value": "[vV][eE][nN][dD][oO][rR]"
               },
               {
-                "type": "STRING",
-                "value": "BuildRoot"
+                "type": "PATTERN",
+                "value": "[bB][uU][iI][lL][dD][rR][oO][oO][tT]"
               },
               {
-                "type": "STRING",
-                "value": "BuildSystem"
+                "type": "PATTERN",
+                "value": "[bB][uU][iI][lL][dD][sS][yY][sS][tT][eE][mM]"
               },
               {
-                "type": "STRING",
-                "value": "Distribution"
+                "type": "PATTERN",
+                "value": "[dD][iI][sS][tT][rR][iI][bB][uU][tT][iI][oO][nN]"
               },
               {
-                "type": "STRING",
-                "value": "DistTag"
+                "type": "PATTERN",
+                "value": "[dD][iI][sS][tT][tT][aA][gG]"
               },
               {
-                "type": "STRING",
-                "value": "ModularityLabel"
+                "type": "PATTERN",
+                "value": "[mM][oO][dD][uU][lL][aA][rR][iI][tT][yY][lL][aA][bB][eE][lL]"
               },
               {
-                "type": "STRING",
-                "value": "VCS"
+                "type": "PATTERN",
+                "value": "[vV][cC][sS]"
               },
               {
-                "type": "STRING",
-                "value": "SourceLicense"
+                "type": "PATTERN",
+                "value": "[sS][oO][uU][rR][cC][eE][lL][iI][cC][eE][nN][sS][eE]"
               },
               {
-                "type": "STRING",
-                "value": "NoPatch"
+                "type": "PATTERN",
+                "value": "[nN][oO][pP][aA][tT][cC][hH]"
               },
               {
-                "type": "STRING",
-                "value": "NoSource"
+                "type": "PATTERN",
+                "value": "[nN][oO][sS][oO][uU][rR][cC][eE]"
               }
             ]
           },
@@ -4929,7 +4929,7 @@
         "members": [
           {
             "type": "PATTERN",
-            "value": "Source\\d*"
+            "value": "[sS][oO][uU][rR][cC][eE]\\d*"
           },
           {
             "type": "STRING",
@@ -4945,7 +4945,7 @@
         "members": [
           {
             "type": "PATTERN",
-            "value": "Patch\\d*"
+            "value": "[pP][aA][tT][cC][hH]\\d*"
           },
           {
             "type": "STRING",
@@ -4963,16 +4963,12 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "STRING",
-                "value": "URL"
+                "type": "PATTERN",
+                "value": "[uU][rR][lL]"
               },
               {
-                "type": "STRING",
-                "value": "Url"
-              },
-              {
-                "type": "STRING",
-                "value": "BugUrl"
+                "type": "PATTERN",
+                "value": "[bB][uU][gG][uU][rR][lL]"
               }
             ]
           },
@@ -4998,12 +4994,12 @@
                     "type": "CHOICE",
                     "members": [
                       {
-                        "type": "STRING",
-                        "value": "Summary"
+                        "type": "PATTERN",
+                        "value": "[sS][uU][mM][mM][aA][rR][yY]"
                       },
                       {
-                        "type": "STRING",
-                        "value": "Group"
+                        "type": "PATTERN",
+                        "value": "[gG][rR][oO][uU][pP]"
                       }
                     ]
                   },
@@ -5040,12 +5036,12 @@
                 "type": "CHOICE",
                 "members": [
                   {
-                    "type": "STRING",
-                    "value": "Summary"
+                    "type": "PATTERN",
+                    "value": "[sS][uU][mM][mM][aA][rR][yY]"
                   },
                   {
-                    "type": "STRING",
-                    "value": "Group"
+                    "type": "PATTERN",
+                    "value": "[gG][rR][oO][uU][pP]"
                   }
                 ]
               },
@@ -5148,8 +5144,8 @@
                 "type": "SEQ",
                 "members": [
                   {
-                    "type": "STRING",
-                    "value": "BuildOption"
+                    "type": "PATTERN",
+                    "value": "[bB][uU][iI][lL][dD][oO][pP][tT][iI][oO][nN]"
                   },
                   {
                     "type": "IMMEDIATE_TOKEN",
@@ -5182,8 +5178,8 @@
             "type": "SEQ",
             "members": [
               {
-                "type": "STRING",
-                "value": "BuildOption"
+                "type": "PATTERN",
+                "value": "[bB][uU][iI][lL][dD][oO][pP][tT][iI][oO][nN]"
               },
               {
                 "type": "STRING",
@@ -5209,12 +5205,12 @@
                     "type": "CHOICE",
                     "members": [
                       {
-                        "type": "STRING",
-                        "value": "Requires"
+                        "type": "PATTERN",
+                        "value": "[rR][eE][qQ][uU][iI][rR][eE][sS]"
                       },
                       {
-                        "type": "STRING",
-                        "value": "OrderWithRequires"
+                        "type": "PATTERN",
+                        "value": "[oO][rR][dD][eE][rR][wW][iI][tT][hH][rR][eE][qQ][uU][iI][rR][eE][sS]"
                       }
                     ]
                   },
@@ -5265,8 +5261,8 @@
             "type": "SEQ",
             "members": [
               {
-                "type": "STRING",
-                "value": "Requires"
+                "type": "PATTERN",
+                "value": "[rR][eE][qQ][uU][iI][rR][eE][sS]"
               },
               {
                 "type": "STRING",
@@ -5281,8 +5277,8 @@
             "type": "SEQ",
             "members": [
               {
-                "type": "STRING",
-                "value": "BuildRequires"
+                "type": "PATTERN",
+                "value": "[bB][uU][iI][lL][dD][rR][eE][qQ][uU][iI][rR][eE][sS]"
               },
               {
                 "type": "STRING",
@@ -5308,20 +5304,20 @@
                     "type": "CHOICE",
                     "members": [
                       {
-                        "type": "STRING",
-                        "value": "Recommends"
+                        "type": "PATTERN",
+                        "value": "[rR][eE][cC][oO][mM][mM][eE][nN][dD][sS]"
                       },
                       {
-                        "type": "STRING",
-                        "value": "Suggests"
+                        "type": "PATTERN",
+                        "value": "[sS][uU][gG][gG][eE][sS][tT][sS]"
                       },
                       {
-                        "type": "STRING",
-                        "value": "Supplements"
+                        "type": "PATTERN",
+                        "value": "[sS][uU][pP][pP][lL][eE][mM][eE][nN][tT][sS]"
                       },
                       {
-                        "type": "STRING",
-                        "value": "Enhances"
+                        "type": "PATTERN",
+                        "value": "[eE][nN][hH][aA][nN][cC][eE][sS]"
                       }
                     ]
                   },
@@ -5375,20 +5371,20 @@
                 "type": "CHOICE",
                 "members": [
                   {
-                    "type": "STRING",
-                    "value": "Recommends"
+                    "type": "PATTERN",
+                    "value": "[rR][eE][cC][oO][mM][mM][eE][nN][dD][sS]"
                   },
                   {
-                    "type": "STRING",
-                    "value": "Suggests"
+                    "type": "PATTERN",
+                    "value": "[sS][uU][gG][gG][eE][sS][tT][sS]"
                   },
                   {
-                    "type": "STRING",
-                    "value": "Supplements"
+                    "type": "PATTERN",
+                    "value": "[sS][uU][pP][pP][lL][eE][mM][eE][nN][tT][sS]"
                   },
                   {
-                    "type": "STRING",
-                    "value": "Enhances"
+                    "type": "PATTERN",
+                    "value": "[eE][nN][hH][aA][nN][cC][eE][sS]"
                   }
                 ]
               },
@@ -5410,16 +5406,16 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "STRING",
-                "value": "Conflicts"
+                "type": "PATTERN",
+                "value": "[cC][oO][nN][fF][lL][iI][cC][tT][sS]"
               },
               {
-                "type": "STRING",
-                "value": "BuildConflicts"
+                "type": "PATTERN",
+                "value": "[bB][uU][iI][lL][dD][cC][oO][nN][fF][lL][iI][cC][tT][sS]"
               },
               {
-                "type": "STRING",
-                "value": "Obsoletes"
+                "type": "PATTERN",
+                "value": "[oO][bB][sS][oO][lL][eE][tT][eE][sS]"
               }
             ]
           },
@@ -5436,8 +5432,8 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "STRING",
-            "value": "Provides"
+            "type": "PATTERN",
+            "value": "[pP][rR][oO][vV][iI][dD][eE][sS]"
           },
           {
             "type": "STRING",
@@ -5455,28 +5451,28 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "STRING",
-                "value": "BuildArch"
+                "type": "PATTERN",
+                "value": "[bB][uU][iI][lL][dD][aA][rR][cC][hH]"
               },
               {
-                "type": "STRING",
-                "value": "BuildArchitectures"
+                "type": "PATTERN",
+                "value": "[bB][uU][iI][lL][dD][aA][rR][cC][hH][iI][tT][eE][cC][tT][uU][rR][eE][sS]"
               },
               {
-                "type": "STRING",
-                "value": "ExcludeArch"
+                "type": "PATTERN",
+                "value": "[eE][xX][cC][lL][uU][dD][eE][aA][rR][cC][hH]"
               },
               {
-                "type": "STRING",
-                "value": "ExclusiveArch"
+                "type": "PATTERN",
+                "value": "[eE][xX][cC][lL][uU][sS][iI][vV][eE][aA][rR][cC][hH]"
               },
               {
-                "type": "STRING",
-                "value": "ExcludeOS"
+                "type": "PATTERN",
+                "value": "[eE][xX][cC][lL][uU][dD][eE][oO][sS]"
               },
               {
-                "type": "STRING",
-                "value": "ExclusiveOS"
+                "type": "PATTERN",
+                "value": "[eE][xX][cC][lL][uU][sS][iI][vV][eE][oO][sS]"
               }
             ]
           },
@@ -5496,40 +5492,32 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "STRING",
-                "value": "BuildPrereq"
+                "type": "PATTERN",
+                "value": "[bB][uU][iI][lL][dD][pP][rR][eE][rR][eE][qQ]"
               },
               {
-                "type": "STRING",
-                "value": "BuildPreReq"
+                "type": "PATTERN",
+                "value": "[pP][rR][eE][rR][eE][qQ]"
               },
               {
-                "type": "STRING",
-                "value": "Prereq"
+                "type": "PATTERN",
+                "value": "[oO][rR][dD][eE][rR][wW][iI][tT][hH][rR][eE][qQ][uU][iI][rR][eE][sS]"
               },
               {
-                "type": "STRING",
-                "value": "PreReq"
+                "type": "PATTERN",
+                "value": "[dD][oO][cC][dD][iI][rR]"
               },
               {
-                "type": "STRING",
-                "value": "OrderWithRequires"
+                "type": "PATTERN",
+                "value": "[pP][rR][eE][fF][iI][xX]"
               },
               {
-                "type": "STRING",
-                "value": "DocDir"
+                "type": "PATTERN",
+                "value": "[pP][rR][eE][fF][iI][xX][eE][sS]"
               },
               {
-                "type": "STRING",
-                "value": "Prefix"
-              },
-              {
-                "type": "STRING",
-                "value": "Prefixes"
-              },
-              {
-                "type": "STRING",
-                "value": "RemovePathPostfixes"
+                "type": "PATTERN",
+                "value": "[rR][eE][mM][oO][vV][eE][pP][aA][tT][hH][pP][oO][sS][tT][fF][iI][xX][eE][sS]"
               }
             ]
           },

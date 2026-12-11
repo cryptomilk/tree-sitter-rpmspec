@@ -1732,11 +1732,11 @@ module.exports = grammar({
 
         // Source tag: Source0, Source1, Source, etc.
         // Note: includes the colon to match as complete token
-        _source_tag: (_) => token(seq(/Source\d*/, ':')),
+        _source_tag: (_) => token(seq(caseInsensitive('Source', '\\d*'), ':')),
 
         // Patch tag: Patch0, Patch1, Patch, etc.
         // Note: includes the colon to match as complete token
-        _patch_tag: (_) => token(seq(/Patch\d*/, ':')),
+        _patch_tag: (_) => token(seq(caseInsensitive('Patch', '\\d*'), ':')),
 
         // URL tag: URL, Url, BugUrl
         // Note: includes the colon via tagWithColon() to match as complete token
@@ -1751,7 +1751,13 @@ module.exports = grammar({
                 // With locale qualifier: Summary(zh_TW):
                 seq(
                     token(
-                        seq(choice('Summary', 'Group'), token.immediate('('))
+                        seq(
+                            choice(
+                                caseInsensitive('Summary'),
+                                caseInsensitive('Group')
+                            ),
+                            token.immediate('(')
+                        )
                     ),
                     field('locale', $.locale),
                     '):'
@@ -1802,7 +1808,12 @@ module.exports = grammar({
             choice(
                 // BuildOption with qualifier: BuildOption(conf):
                 seq(
-                    token(seq('BuildOption', token.immediate('('))),
+                    token(
+                        seq(
+                            caseInsensitive('BuildOption'),
+                            token.immediate('(')
+                        )
+                    ),
                     alias($._build_option_qualifier, $.qualifier),
                     '):'
                 ),
@@ -1821,7 +1832,10 @@ module.exports = grammar({
                 seq(
                     token(
                         seq(
-                            choice('Requires', 'OrderWithRequires'),
+                            choice(
+                                caseInsensitive('Requires'),
+                                caseInsensitive('OrderWithRequires')
+                            ),
                             token.immediate('(')
                         )
                     ),
@@ -1843,10 +1857,10 @@ module.exports = grammar({
                     token(
                         seq(
                             choice(
-                                'Recommends',
-                                'Suggests',
-                                'Supplements',
-                                'Enhances'
+                                caseInsensitive('Recommends'),
+                                caseInsensitive('Suggests'),
+                                caseInsensitive('Supplements'),
+                                caseInsensitive('Enhances')
                             ),
                             token.immediate('(')
                         )
@@ -3738,9 +3752,51 @@ function commaSepAllowEmpty(rule) {
  * @return {TokenRule} A token matching any keyword followed by colon
  */
 function tagWithColon(...keywords) {
+    const patterns = uniqueCaseInsensitive(keywords);
     const keywordChoice =
-        keywords.length === 1 ? keywords[0] : choice(...keywords);
+        patterns.length === 1 ? patterns[0] : choice(...patterns);
     return token(seq(keywordChoice, ':'));
+}
+
+/**
+ * Creates a case-insensitive regex for a keyword.
+ *
+ * RPM tag names are case-insensitive, so "BugURL:", "BugUrl:" and
+ * "buildrequires:" are all valid.
+ *
+ * @param {string} keyword - Keyword to match
+ * @param {string} [suffix] - Extra regex source appended after the keyword
+ * @return {RegExp} Regex matching the keyword in any case
+ */
+function caseInsensitive(keyword, suffix = '') {
+    const source = keyword
+        .split('')
+        .map((c) =>
+            /[a-z]/i.test(c) ? `[${c.toLowerCase()}${c.toUpperCase()}]` : c
+        )
+        .join('');
+    return new RegExp(source + suffix);
+}
+
+/**
+ * Case-insensitive regexes for keywords, dropping ones that only differ
+ * in case (e.g. 'BuildPrereq' and 'BuildPreReq').
+ *
+ * @param {string[]} keywords - Keywords to match
+ * @return {RegExp[]} One regex per distinct keyword
+ */
+function uniqueCaseInsensitive(keywords) {
+    const seen = new Set();
+    return keywords
+        .filter((k) => {
+            const key = k.toLowerCase();
+            if (seen.has(key)) {
+                return false;
+            }
+            seen.add(key);
+            return true;
+        })
+        .map((k) => caseInsensitive(k));
 }
 
 /**

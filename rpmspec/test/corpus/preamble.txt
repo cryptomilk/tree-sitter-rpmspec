@@ -381,3 +381,47 @@ Summary(de_DE.UTF-8): Deutsche Zusammenfassung
     value: (concatenation
       (word)
       (word))))
+
+===============================================================================
+Preamble (tag names are case-insensitive)
+===============================================================================
+
+BugURL: https://example.com/issues
+buildrequires: gcc
+NAME: foo
+source0: foo.tar.gz
+summary(de): Test
+requires(post,postun): bar
+recommends(meta): baz
+
+-------------------------------------------------------------------------------
+
+(spec
+  (preamble_tag
+    (tag)
+    value: (url))
+  (preamble_tag
+    (dependency_tag)
+    value: (dependency
+      name: (word)))
+  (preamble_tag
+    (tag)
+    value: (word))
+  (preamble_tag
+    (tag)
+    value: (file))
+  (preamble_tag
+    (tag
+      locale: (locale))
+    value: (word))
+  (preamble_tag
+    (dependency_tag
+      (qualifier)
+      (qualifier))
+    value: (dependency
+      name: (word)))
+  (preamble_tag
+    (dependency_tag
+      (qualifier))
+    value: (dependency
+      name: (word))))
