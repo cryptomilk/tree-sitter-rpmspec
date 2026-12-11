@@ -3172,7 +3172,27 @@ module.exports = grammar({
         // Changelog Section (%changelog)
         ///////////////////////////////////////////////////////////////////////
 
-        changelog: ($) => seq('%changelog', /\n/, repeat($.changelog_entry)),
+        // Lines that are just a macro, like %autochangelog, can sit between entries.
+        // prec.right keeps such a line in the changelog instead of ending it
+        changelog: ($) =>
+            prec.right(
+                seq(
+                    '%changelog',
+                    /\n/,
+                    repeat(
+                        choice(
+                            $.changelog_entry,
+                            seq(
+                                choice(
+                                    $.macro_simple_expansion,
+                                    $.macro_expansion
+                                ),
+                                /\n/
+                            )
+                        )
+                    )
+                )
+            ),
 
         // * Tue May 31 2016 Adam Miller <maxamillion@fedoraproject.org> - 0.1-1
         // * Fri Jun 21 2002 Bob Marley <marley@redhat.com>

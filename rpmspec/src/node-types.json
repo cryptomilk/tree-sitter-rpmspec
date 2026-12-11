@@ -1202,6 +1202,14 @@
         {
           "type": "changelog_entry",
           "named": true
+        },
+        {
+          "type": "macro_expansion",
+          "named": true
+        },
+        {
+          "type": "macro_simple_expansion",
+          "named": true
         }
       ]
     }

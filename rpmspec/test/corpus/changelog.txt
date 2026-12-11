@@ -116,3 +116,23 @@ Changelog (item without leading dash)
       (string_content)
       (string
         (string_content)))))
+
+===============================================================================
+Changelog (macro line before entries)
+===============================================================================
+
+%changelog
+%autochangelog
+* Thu Oct 29 2026 Alice <alice@alice.com> - 1.0-1
+- rebuild
+
+-------------------------------------------------------------------------------
+
+(spec
+  (changelog
+    (macro_simple_expansion
+      (simple_macro))
+    (changelog_entry
+      (string_content)
+      (string
+        (string_content)))))
