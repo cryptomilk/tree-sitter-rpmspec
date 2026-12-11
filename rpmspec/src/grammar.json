@@ -4530,6 +4530,66 @@
               "type": "ALIAS",
               "content": {
                 "type": "SYMBOL",
+                "name": "_packager_tag"
+              },
+              "named": true,
+              "value": "tag"
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "FIELD",
+                      "name": "value",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_literal"
+                      }
+                    },
+                    {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "FIELD",
+                          "name": "email",
+                          "content": {
+                            "type": "SYMBOL",
+                            "name": "email"
+                          }
+                        },
+                        {
+                          "type": "BLANK"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "FIELD",
+                  "name": "email",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "email"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "PATTERN",
+              "value": "\\n"
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
                 "name": "_i18n_tag"
               },
               "named": true,
@@ -4871,10 +4931,6 @@
               },
               {
                 "type": "PATTERN",
-                "value": "[pP][aA][cC][kK][aA][gG][eE][rR]"
-              },
-              {
-                "type": "PATTERN",
                 "value": "[vV][eE][nN][dD][oO][rR]"
               },
               {
@@ -4975,6 +5031,42 @@
           {
             "type": "STRING",
             "value": ":"
+          }
+        ]
+      }
+    },
+    "_packager_tag": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "PATTERN",
+            "value": "[pP][aA][cC][kK][aA][gG][eE][rR]"
+          },
+          {
+            "type": "STRING",
+            "value": ":"
+          }
+        ]
+      }
+    },
+    "email": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "<"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[^<>@\\r\\n]*@[^<>\\r\\n]*"
+          },
+          {
+            "type": "STRING",
+            "value": ">"
           }
         ]
       }

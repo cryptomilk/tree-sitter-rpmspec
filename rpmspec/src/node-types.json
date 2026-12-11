@@ -4387,9 +4387,19 @@
     "type": "package_tag",
     "named": true,
     "fields": {
+      "email": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "email",
+            "named": true
+          }
+        ]
+      },
       "value": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": ",",
@@ -4808,9 +4818,19 @@
     "type": "preamble_tag",
     "named": true,
     "fields": {
+      "email": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "email",
+            "named": true
+          }
+        ]
+      },
       "value": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": ",",
@@ -6933,6 +6953,10 @@
   {
     "type": "else",
     "named": false
+  },
+  {
+    "type": "email",
+    "named": true
   },
   {
     "type": "error",

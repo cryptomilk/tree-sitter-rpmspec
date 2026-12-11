@@ -425,3 +425,29 @@ recommends(meta): baz
       (qualifier))
     value: (dependency
       name: (word))))
+
+===============================================================================
+Preamble (Packager with email)
+===============================================================================
+
+Packager: John Doe <john@example.com>
+Packager: John Doe
+Packager: <john@example.com>
+
+-------------------------------------------------------------------------------
+
+(spec
+  (preamble_tag
+    (tag)
+    value: (concatenation
+      (word)
+      (word))
+    email: (email))
+  (preamble_tag
+    (tag)
+    value: (concatenation
+      (word)
+      (word)))
+  (preamble_tag
+    (tag)
+    email: (email)))

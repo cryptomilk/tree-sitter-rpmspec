@@ -1605,6 +1605,19 @@ module.exports = grammar({
                     field('value', $._literal), // Simple values (can contain macros)
                     /\n/
                 ),
+                // Packager tag - name may be followed by an <email>
+                // Example: Packager: John Doe <john@example.com>
+                seq(
+                    alias($._packager_tag, $.tag),
+                    choice(
+                        seq(
+                            field('value', $._literal),
+                            optional(field('email', $.email))
+                        ),
+                        field('email', $.email)
+                    ),
+                    /\n/
+                ),
                 // i18n tags (Summary, Group) - support optional (locale) qualifier
                 // Note: _i18n_tag handles both plain and qualified syntax
                 // Examples: Summary: text, Summary(zh_TW): text, Group(de): text
@@ -1712,8 +1725,8 @@ module.exports = grammar({
                 'Epoch', // Version epoch for upgrade ordering
 
                 // Descriptive metadata
+                // Note: Packager is handled by _packager_tag (allows <email>)
                 'License', // Package license (required)
-                'Packager', // Person/organization who packaged it
                 'Vendor', // Vendor/distributor information
 
                 // Build and distribution metadata
@@ -1741,6 +1754,12 @@ module.exports = grammar({
         // URL tag: URL, Url, BugUrl
         // Note: includes the colon via tagWithColon() to match as complete token
         _url_tag: (_) => tagWithColon('URL', 'Url', 'BugUrl'),
+
+        // Packager tag: value is usually "Name <email>"
+        _packager_tag: (_) => tagWithColon('Packager'),
+
+        // Email address in angle brackets: <user@example.com>
+        email: (_) => token(seq('<', /[^<>@\r\n]*@[^<>\r\n]*/, '>')),
 
         // i18n tags: Summary and Group support optional (locale) qualifier
         // Format: Tag: value or Tag(locale): value
