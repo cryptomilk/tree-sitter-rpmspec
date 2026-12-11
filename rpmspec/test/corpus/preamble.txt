@@ -451,3 +451,24 @@ Packager: <john@example.com>
   (preamble_tag
     (tag)
     email: (email)))
+
+===============================================================================
+Preamble (TranslationUrl, UpstreamReleases and Icon)
+===============================================================================
+
+TranslationUrl: https://translate.example.com/foo
+UpstreamReleases: https://example.com/releases
+Icon: foo.xpm
+
+-------------------------------------------------------------------------------
+
+(spec
+  (preamble_tag
+    (tag)
+    value: (url))
+  (preamble_tag
+    (tag)
+    value: (url))
+  (preamble_tag
+    (tag)
+    value: (word)))

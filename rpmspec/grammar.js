@@ -1728,6 +1728,7 @@ module.exports = grammar({
                 // Note: Packager is handled by _packager_tag (allows <email>)
                 'License', // Package license (required)
                 'Vendor', // Vendor/distributor information
+                'Icon', // GIF/XPM icon for the package
 
                 // Build and distribution metadata
                 'BuildRoot', // Build root directory (deprecated)
@@ -1751,9 +1752,10 @@ module.exports = grammar({
         // Note: includes the colon to match as complete token
         _patch_tag: (_) => token(seq(caseInsensitive('Patch', '\\d*'), ':')),
 
-        // URL tag: URL, Url, BugUrl
+        // URL tags: URL, BugURL, TranslationUrl, UpstreamReleases
         // Note: includes the colon via tagWithColon() to match as complete token
-        _url_tag: (_) => tagWithColon('URL', 'Url', 'BugUrl'),
+        _url_tag: (_) =>
+            tagWithColon('URL', 'BugURL', 'TranslationUrl', 'UpstreamReleases'),
 
         // Packager tag: value is usually "Name <email>"
         _packager_tag: (_) => tagWithColon('Packager'),
