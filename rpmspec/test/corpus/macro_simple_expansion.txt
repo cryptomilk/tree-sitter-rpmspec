@@ -188,3 +188,58 @@ find %{buildroot} -name foo
     (file
       (file_qualifier)
       (path))))
+
+===============================================================================
+Simple Macro Expansion (brace-less conditional)
+===============================================================================
+
+Release: 1%?dist
+%build
+make %?_smp_mflags %!?nodebug %?!other
+
+-------------------------------------------------------------------------------
+
+(spec
+  (preamble_tag
+    (tag)
+    (concatenation
+      (integer)
+      (macro_simple_expansion
+        (conditional_expansion
+          (identifier)))))
+  (build_scriptlet
+    (section_build)
+    (script_block
+      (script_line
+        (script_content)
+        (macro_simple_expansion
+          (conditional_expansion
+            (identifier)))
+        (macro_simple_expansion
+          (conditional_expansion
+            (negation_operator)
+            (identifier)))
+        (macro_simple_expansion
+          (conditional_expansion
+            (negation_operator)
+            (identifier)))))))
+
+===============================================================================
+Simple Macro Expansion (brace-less conditional has no value)
+===============================================================================
+
+%build
+echo %?a:yes
+
+-------------------------------------------------------------------------------
+
+(spec
+  (build_scriptlet
+    (section_build)
+    (script_block
+      (script_line
+        (script_content)
+        (macro_simple_expansion
+          (conditional_expansion
+            (identifier)))
+        (script_content)))))

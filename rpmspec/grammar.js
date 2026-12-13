@@ -463,7 +463,14 @@ module.exports = grammar({
                 seq('%', $.simple_macro), // %name
                 seq('%', $.negated_macro), // %!name
                 seq('%', $.special_macro), // %*, %#, etc.
-                seq('%', $.conditional_expansion), // %?name, %!?name
+                // %?name, %!?name - brace-less form has no :value part
+                seq(
+                    '%',
+                    alias(
+                        $._simple_conditional_expansion,
+                        $.conditional_expansion
+                    )
+                ),
                 seq('%', $.escaped_percent) // %% - escaped percent
             ),
 
@@ -848,6 +855,24 @@ module.exports = grammar({
                         )
                     )
                 )
+            ),
+
+        // Brace-less %?name / %!?name: only the condition. rpm-macros(7) only
+        // documents :value inside braces (%{?name:value}), and rpm expands
+        // %?name:value as %?name followed by the literal text :value
+        _simple_conditional_expansion: ($) =>
+            seq(
+                choice(
+                    field(
+                        'operator',
+                        alias(
+                            token.immediate(choice('!?', '?!')),
+                            $.negation_operator
+                        )
+                    ),
+                    token.immediate('?')
+                ),
+                field('condition', alias($.macro_name, $.identifier))
             ),
 
         // Hidden rule for conditional expansion consequence

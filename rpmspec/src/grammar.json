@@ -506,8 +506,13 @@
               "value": "%"
             },
             {
-              "type": "SYMBOL",
-              "name": "conditional_expansion"
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_simple_conditional_expansion"
+              },
+              "named": true,
+              "value": "conditional_expansion"
             }
           ]
         },
@@ -1758,6 +1763,61 @@
           }
         ]
       }
+    },
+    "_simple_conditional_expansion": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "operator",
+              "content": {
+                "type": "ALIAS",
+                "content": {
+                  "type": "IMMEDIATE_TOKEN",
+                  "content": {
+                    "type": "CHOICE",
+                    "members": [
+                      {
+                        "type": "STRING",
+                        "value": "!?"
+                      },
+                      {
+                        "type": "STRING",
+                        "value": "?!"
+                      }
+                    ]
+                  }
+                },
+                "named": true,
+                "value": "negation_operator"
+              }
+            },
+            {
+              "type": "IMMEDIATE_TOKEN",
+              "content": {
+                "type": "STRING",
+                "value": "?"
+              }
+            }
+          ]
+        },
+        {
+          "type": "FIELD",
+          "name": "condition",
+          "content": {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "macro_name"
+            },
+            "named": true,
+            "value": "identifier"
+          }
+        }
+      ]
     },
     "_conditional_consequence": {
       "type": "PREC",
