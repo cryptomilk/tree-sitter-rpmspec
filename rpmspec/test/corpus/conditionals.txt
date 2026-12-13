@@ -551,3 +551,89 @@ echo hello
       (script_block
         (script_line
           (script_content))))))
+
+===============================================================================
+Conditionals (mixed %elif, %elifarch and %elifos)
+===============================================================================
+
+%ifarch x86_64
+BuildRequires: foo
+%elif 0%{?fedora}
+BuildRequires: bar
+%elifos linux
+BuildRequires: baz
+%else
+BuildRequires: qux
+%endif
+
+%build
+%if 0%{?rhel}
+make rhel
+%elifarch aarch64
+make arm
+%endif
+
+%files
+%ifos linux
+/usr/bin/foo
+%elifarch s390x
+/usr/bin/bar
+%endif
+
+-------------------------------------------------------------------------------
+
+(spec
+  (ifarch_statement
+    (arch
+      (identifier))
+    (preamble_tag
+      (dependency_tag)
+      (dependency
+        (word)))
+    (elif_clause
+      (concatenation
+        (integer)
+        (macro_expansion
+          (conditional_expansion
+            (identifier))))
+      (preamble_tag
+        (dependency_tag)
+        (dependency
+          (word))))
+    (elifos_clause
+      (word)
+      (preamble_tag
+        (dependency_tag)
+        (dependency
+          (word))))
+    (else_clause
+      (preamble_tag
+        (dependency_tag)
+        (dependency
+          (word)))))
+  (build_scriptlet
+    (section_build)
+    (script_block
+      (script_line
+        (if_statement
+          (concatenation
+            (integer)
+            (macro_expansion
+              (conditional_expansion
+                (identifier))))
+          (script_line
+            (script_content))
+          (scriptlet_elifarch_clause
+            (word)
+            (script_line
+              (script_content)))))))
+  (files
+    (ifos_statement
+      (os
+        (identifier))
+      (file
+        (path))
+      (files_elifarch_clause
+        (word)
+        (file
+          (path))))))

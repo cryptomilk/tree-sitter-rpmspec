@@ -1387,25 +1387,38 @@ module.exports = grammar({
                 alias($._scriptlet_ifos_statement, $.ifos_statement)
             ),
 
+        // Body, %elif/%else clauses and %endif shared by %if, %ifarch and %ifos
+        _conditional_rest: makeConditionalRest(
+            ($) => $._conditional_block,
+            ($) => $.elif_clause,
+            ($) => $.elifarch_clause,
+            ($) => $.elifos_clause,
+            ($) => $.else_clause
+        ),
+
         // %if - uses external scanner token for context-aware parsing
         if_statement: makeIfStatement(
             ($) => $.top_level_if,
-            ($) => $._conditional_block,
-            ($) => $.elif_clause,
-            ($) => $.else_clause
+            ($) => $._conditional_rest
         ),
 
         elif_clause: makeElifClause(($) => $._conditional_block),
 
         else_clause: makeElseClause(($) => $._conditional_block),
 
+        // Body, %elif/%else clauses and %endif shared by %if, %ifarch and %ifos
+        _scriptlet_conditional_rest: makeConditionalRest(
+            ($) => $._scriptlet_conditional_content,
+            ($) => $.scriptlet_elif_clause,
+            ($) => $.scriptlet_elifarch_clause,
+            ($) => $.scriptlet_elifos_clause,
+            ($) => $.scriptlet_else_clause
+        ),
+
         // Scriptlet-specific %if (uses _scriptlet_conditional_content for body)
         _scriptlet_if_statement: makeIfStatement(
             ($) => $.scriptlet_if,
-            ($) => $._scriptlet_conditional_content,
-            ($) => $.scriptlet_elif_clause,
-            ($) => $.scriptlet_else_clause,
-            true
+            ($) => $._scriptlet_conditional_rest
         ),
 
         scriptlet_elif_clause: makeElifClause(
@@ -1433,9 +1446,7 @@ module.exports = grammar({
         ifarch_statement: makeIfarchStatement(
             ($) => $.top_level_ifarch,
             ($) => $.top_level_ifnarch,
-            ($) => $._conditional_block,
-            ($) => $.elifarch_clause,
-            ($) => $.else_clause
+            ($) => $._conditional_rest
         ),
 
         elifarch_clause: makeElifarchClause(($) => $._conditional_block),
@@ -1455,9 +1466,7 @@ module.exports = grammar({
         ifos_statement: makeIfosStatement(
             ($) => $.top_level_ifos,
             ($) => $.top_level_ifnos,
-            ($) => $._conditional_block,
-            ($) => $.elifos_clause,
-            ($) => $.else_clause
+            ($) => $._conditional_rest
         ),
 
         elifos_clause: makeElifosClause(($) => $._conditional_block),
@@ -1466,9 +1475,7 @@ module.exports = grammar({
         _scriptlet_ifarch_statement: makeIfarchStatement(
             ($) => $.scriptlet_ifarch,
             ($) => $.scriptlet_ifnarch,
-            ($) => $._scriptlet_conditional_content,
-            ($) => $.scriptlet_elifarch_clause,
-            ($) => $.scriptlet_else_clause
+            ($) => $._scriptlet_conditional_rest
         ),
 
         scriptlet_elifarch_clause: makeElifarchClause(
@@ -1480,9 +1487,7 @@ module.exports = grammar({
         _scriptlet_ifos_statement: makeIfosStatement(
             ($) => $.scriptlet_ifos,
             ($) => $.scriptlet_ifnos,
-            ($) => $._scriptlet_conditional_content,
-            ($) => $.scriptlet_elifos_clause,
-            ($) => $.scriptlet_else_clause
+            ($) => $._scriptlet_conditional_rest
         ),
 
         scriptlet_elifos_clause: makeElifosClause(
@@ -1512,13 +1517,19 @@ module.exports = grammar({
                 )
             ),
 
+        // Body, %elif/%else clauses and %endif shared by %if, %ifarch and %ifos
+        _files_conditional_rest: makeConditionalRest(
+            ($) => $._files_conditional_content,
+            ($) => $.files_elif_clause,
+            ($) => $.files_elifarch_clause,
+            ($) => $.files_elifos_clause,
+            ($) => $.files_else_clause
+        ),
+
         // Files-specific %if (uses _files_conditional_content for body)
         _files_if_statement: makeIfStatement(
             ($) => $.files_if,
-            ($) => $._files_conditional_content,
-            ($) => $.files_elif_clause,
-            ($) => $.files_else_clause,
-            true
+            ($) => $._files_conditional_rest
         ),
 
         files_elif_clause: makeElifClause(
@@ -1535,9 +1546,7 @@ module.exports = grammar({
         _files_ifarch_statement: makeIfarchStatement(
             ($) => $.files_ifarch,
             ($) => $.files_ifnarch,
-            ($) => $._files_conditional_content,
-            ($) => $.files_elifarch_clause,
-            ($) => $.files_else_clause
+            ($) => $._files_conditional_rest
         ),
 
         files_elifarch_clause: makeElifarchClause(
@@ -1549,9 +1558,7 @@ module.exports = grammar({
         _files_ifos_statement: makeIfosStatement(
             ($) => $.files_ifos,
             ($) => $.files_ifnos,
-            ($) => $._files_conditional_content,
-            ($) => $.files_elifos_clause,
-            ($) => $.files_else_clause
+            ($) => $._files_conditional_rest
         ),
 
         files_elifos_clause: makeElifosClause(
@@ -2285,14 +2292,20 @@ module.exports = grammar({
                 )
             ),
 
+        // Body, %elif/%else clauses and %endif shared by %if, %ifarch and %ifos
+        _description_conditional_rest: makeConditionalRest(
+            ($) => $._description_content,
+            ($) => $._description_elif_clause,
+            ($) => $._description_elifarch_clause,
+            ($) => $._description_elifos_clause,
+            ($) => $._description_else_clause
+        ),
+
         // Subsection-specific %if (body contains text, not shell code)
         // Used in %description, %package, %sourcelist, %patchlist
         _description_if_statement: makeIfStatement(
             ($) => $.subsection_if,
-            ($) => $._description_content,
-            ($) => $._description_elif_clause,
-            ($) => $._description_else_clause,
-            true
+            ($) => $._description_conditional_rest
         ),
 
         _description_elif_clause: makeElifClause(
@@ -2309,9 +2322,7 @@ module.exports = grammar({
         _description_ifarch_statement: makeIfarchStatement(
             ($) => $.subsection_ifarch,
             ($) => $.subsection_ifnarch,
-            ($) => $._description_content,
-            ($) => $._description_elifarch_clause,
-            ($) => $._description_else_clause
+            ($) => $._description_conditional_rest
         ),
 
         _description_elifarch_clause: makeElifarchClause(
@@ -2323,9 +2334,7 @@ module.exports = grammar({
         _description_ifos_statement: makeIfosStatement(
             ($) => $.subsection_ifos,
             ($) => $.subsection_ifnos,
-            ($) => $._description_content,
-            ($) => $._description_elifos_clause,
-            ($) => $._description_else_clause
+            ($) => $._description_conditional_rest
         ),
 
         _description_elifos_clause: makeElifosClause(
@@ -2391,13 +2400,19 @@ module.exports = grammar({
                 )
             ),
 
+        // Body, %elif/%else clauses and %endif shared by %if, %ifarch and %ifos
+        _filelist_conditional_rest: makeConditionalRest(
+            ($) => $._filelist_content,
+            ($) => $._filelist_elif_clause,
+            ($) => $._filelist_elifarch_clause,
+            ($) => $._filelist_elifos_clause,
+            ($) => $._filelist_else_clause
+        ),
+
         // Shared %if for filelist sections
         _filelist_if_statement: makeIfStatement(
             ($) => $.subsection_if,
-            ($) => $._filelist_content,
-            ($) => $._filelist_elif_clause,
-            ($) => $._filelist_else_clause,
-            true
+            ($) => $._filelist_conditional_rest
         ),
 
         _filelist_elif_clause: makeElifClause(($) => $._filelist_content, true),
@@ -2408,9 +2423,7 @@ module.exports = grammar({
         _filelist_ifarch_statement: makeIfarchStatement(
             ($) => $.subsection_ifarch,
             ($) => $.subsection_ifnarch,
-            ($) => $._filelist_content,
-            ($) => $._filelist_elifarch_clause,
-            ($) => $._filelist_else_clause
+            ($) => $._filelist_conditional_rest
         ),
 
         _filelist_elifarch_clause: makeElifarchClause(
@@ -2422,9 +2435,7 @@ module.exports = grammar({
         _filelist_ifos_statement: makeIfosStatement(
             ($) => $.subsection_ifos,
             ($) => $.subsection_ifnos,
-            ($) => $._filelist_content,
-            ($) => $._filelist_elifos_clause,
-            ($) => $._filelist_else_clause
+            ($) => $._filelist_conditional_rest
         ),
 
         _filelist_elifos_clause: makeElifosClause(
@@ -2491,13 +2502,19 @@ module.exports = grammar({
                 )
             ),
 
+        // Body, %elif/%else clauses and %endif shared by %if, %ifarch and %ifos
+        _package_conditional_rest: makeConditionalRest(
+            ($) => $._package_content,
+            ($) => $._package_elif_clause,
+            ($) => $._package_elifarch_clause,
+            ($) => $._package_elifos_clause,
+            ($) => $._package_else_clause
+        ),
+
         // Package-specific %if (body contains preambles, not shell code)
         _package_if_statement: makeIfStatement(
             ($) => $.subsection_if,
-            ($) => $._package_content,
-            ($) => $._package_elif_clause,
-            ($) => $._package_else_clause,
-            true
+            ($) => $._package_conditional_rest
         ),
 
         _package_elif_clause: makeElifClause(($) => $._package_content, true),
@@ -2508,9 +2525,7 @@ module.exports = grammar({
         _package_ifarch_statement: makeIfarchStatement(
             ($) => $.subsection_ifarch,
             ($) => $.subsection_ifnarch,
-            ($) => $._package_content,
-            ($) => $._package_elifarch_clause,
-            ($) => $._package_else_clause
+            ($) => $._package_conditional_rest
         ),
 
         _package_elifarch_clause: makeElifarchClause(
@@ -2522,9 +2537,7 @@ module.exports = grammar({
         _package_ifos_statement: makeIfosStatement(
             ($) => $.subsection_ifos,
             ($) => $.subsection_ifnos,
-            ($) => $._package_content,
-            ($) => $._package_elifos_clause,
-            ($) => $._package_else_clause
+            ($) => $._package_conditional_rest
         ),
 
         _package_elifos_clause: makeElifosClause(
@@ -3734,31 +3747,17 @@ function tagWithColon(...keywords) {
  * Creates an %if statement rule for different contexts
  *
  * @param {function} tokenRule - Function returning the scanner token (e.g., $.top_level_if)
- * @param {function} contentRule - Function returning the content rule (e.g., $._conditional_block)
- * @param {function} elifRule - Function returning the elif clause rule
- * @param {function} elseRule - Function returning the else clause rule
- * @param {boolean} optionalContent - Whether content is optional (true for scriptlet/files contexts)
+ * @param {function} restRule - Function returning the section's shared body and tail
+ *   (consequence, %elif/%elifarch/%elifos clauses, %else, %endif)
  * @returns {function} A grammar rule function for the if statement
  */
-function makeIfStatement(
-    tokenRule,
-    contentRule,
-    elifRule,
-    elseRule,
-    optionalContent = false
-) {
+function makeIfStatement(tokenRule, restRule) {
     return ($) =>
         seq(
             alias(tokenRule($), '%if'),
             field('condition', $.expression),
             /\n/,
-            optionalContent
-                ? optional(field('consequence', contentRule($)))
-                : optional(field('consequence', contentRule($))),
-            repeat(field('alternative', elifRule($))),
-            optional(field('alternative', elseRule($))),
-            '%endif',
-            /\n/
+            restRule($)
         );
 }
 
@@ -3767,18 +3766,11 @@ function makeIfStatement(
  *
  * @param {function} ifarchToken - Function returning the %ifarch scanner token
  * @param {function} ifnarchToken - Function returning the %ifnarch scanner token
- * @param {function} contentRule - Function returning the content rule
- * @param {function} elifRule - Function returning the elifarch clause rule
- * @param {function} elseRule - Function returning the else clause rule
+ * @param {function} restRule - Function returning the section's shared body and tail
+ *   (consequence, %elif/%elifarch/%elifos clauses, %else, %endif)
  * @returns {function} A grammar rule function for the ifarch statement
  */
-function makeIfarchStatement(
-    ifarchToken,
-    ifnarchToken,
-    contentRule,
-    elifRule,
-    elseRule
-) {
+function makeIfarchStatement(ifarchToken, ifnarchToken, restRule) {
     return ($) =>
         seq(
             choice(
@@ -3787,11 +3779,7 @@ function makeIfarchStatement(
             ),
             field('condition', $.arch),
             /\n/,
-            optional(field('consequence', contentRule($))),
-            repeat(field('alternative', elifRule($))),
-            optional(field('alternative', elseRule($))),
-            '%endif',
-            /\n/
+            restRule($)
         );
 }
 
@@ -3800,18 +3788,11 @@ function makeIfarchStatement(
  *
  * @param {function} ifosToken - Function returning the %ifos scanner token
  * @param {function} ifnosToken - Function returning the %ifnos scanner token
- * @param {function} contentRule - Function returning the content rule
- * @param {function} elifRule - Function returning the elifos clause rule
- * @param {function} elseRule - Function returning the else clause rule
+ * @param {function} restRule - Function returning the section's shared body and tail
+ *   (consequence, %elif/%elifarch/%elifos clauses, %else, %endif)
  * @returns {function} A grammar rule function for the ifos statement
  */
-function makeIfosStatement(
-    ifosToken,
-    ifnosToken,
-    contentRule,
-    elifRule,
-    elseRule
-) {
+function makeIfosStatement(ifosToken, ifnosToken, restRule) {
     return ($) =>
         seq(
             choice(
@@ -3820,8 +3801,39 @@ function makeIfosStatement(
             ),
             field('condition', $.os),
             /\n/,
+            restRule($)
+        );
+}
+
+/**
+ * Creates the body and tail shared by %if, %ifarch and %ifos in one context.
+ * rpm accepts any %elif, %elifarch or %elifos after any %if variant
+ * (spec.md: "Inside the conditional block %elif, %elifarch, %elifos or %else
+ * can be optionally used").
+ *
+ * @param {function} contentRule - Function returning the content rule
+ * @param {function} elifRule - Function returning the elif clause rule
+ * @param {function} elifarchRule - Function returning the elifarch clause rule
+ * @param {function} elifosRule - Function returning the elifos clause rule
+ * @param {function} elseRule - Function returning the else clause rule
+ * @returns {function} A grammar rule function for the shared body and tail
+ */
+function makeConditionalRest(
+    contentRule,
+    elifRule,
+    elifarchRule,
+    elifosRule,
+    elseRule
+) {
+    return ($) =>
+        seq(
             optional(field('consequence', contentRule($))),
-            repeat(field('alternative', elifRule($))),
+            repeat(
+                field(
+                    'alternative',
+                    choice(elifRule($), elifarchRule($), elifosRule($))
+                )
+            ),
             optional(field('alternative', elseRule($))),
             '%endif',
             /\n/

@@ -2830,6 +2830,14 @@
             "named": true
           },
           {
+            "type": "elifarch_clause",
+            "named": true
+          },
+          {
+            "type": "elifos_clause",
+            "named": true
+          },
+          {
             "type": "else_clause",
             "named": true
           },
@@ -2838,11 +2846,27 @@
             "named": true
           },
           {
+            "type": "files_elifarch_clause",
+            "named": true
+          },
+          {
+            "type": "files_elifos_clause",
+            "named": true
+          },
+          {
             "type": "files_else_clause",
             "named": true
           },
           {
             "type": "scriptlet_elif_clause",
+            "named": true
+          },
+          {
+            "type": "scriptlet_elifarch_clause",
+            "named": true
+          },
+          {
+            "type": "scriptlet_elifos_clause",
             "named": true
           },
           {
@@ -3010,7 +3034,15 @@
         "required": false,
         "types": [
           {
+            "type": "elif_clause",
+            "named": true
+          },
+          {
             "type": "elifarch_clause",
+            "named": true
+          },
+          {
+            "type": "elifos_clause",
             "named": true
           },
           {
@@ -3018,7 +3050,15 @@
             "named": true
           },
           {
+            "type": "files_elif_clause",
+            "named": true
+          },
+          {
             "type": "files_elifarch_clause",
+            "named": true
+          },
+          {
+            "type": "files_elifos_clause",
             "named": true
           },
           {
@@ -3026,7 +3066,15 @@
             "named": true
           },
           {
+            "type": "scriptlet_elif_clause",
+            "named": true
+          },
+          {
             "type": "scriptlet_elifarch_clause",
+            "named": true
+          },
+          {
+            "type": "scriptlet_elifos_clause",
             "named": true
           },
           {
@@ -3194,6 +3242,14 @@
         "required": false,
         "types": [
           {
+            "type": "elif_clause",
+            "named": true
+          },
+          {
+            "type": "elifarch_clause",
+            "named": true
+          },
+          {
             "type": "elifos_clause",
             "named": true
           },
@@ -3202,11 +3258,27 @@
             "named": true
           },
           {
+            "type": "files_elif_clause",
+            "named": true
+          },
+          {
+            "type": "files_elifarch_clause",
+            "named": true
+          },
+          {
             "type": "files_elifos_clause",
             "named": true
           },
           {
             "type": "files_else_clause",
+            "named": true
+          },
+          {
+            "type": "scriptlet_elif_clause",
+            "named": true
+          },
+          {
+            "type": "scriptlet_elifarch_clause",
             "named": true
           },
           {
