@@ -2084,21 +2084,23 @@ module.exports = grammar({
             ),
 
         // The qualifier: (content) - parenthesized qualifier content
-        // Examples: (Carp), (x86-64), (glib-2.0), (golang(...))
+        // Examples: (Carp), (x86-64), (glib-2.0), (golang(...)), deprecated()
         // Use prec(1) to prefer qualified_dependency over dependency_name with suffix
         dependency_qualifier: ($) =>
             prec(
                 1,
                 seq(
                     token.immediate('('),
-                    field(
-                        'content',
-                        choice(
-                            $.nested_qualified_dependency, // Nested: bundled(golang(...))
-                            $.macro_expansion, // Macro: %{pkgname}
-                            $.macro_simple_expansion, // Simple macro: %pkgname
-                            $.identifier, // Simple identifier: Carp, pytest
-                            $.word // Complex: x86-64, glib-2.0, golang.org/x/arch
+                    optional(
+                        field(
+                            'content',
+                            choice(
+                                $.nested_qualified_dependency, // Nested: bundled(golang(...))
+                                $.macro_expansion, // Macro: %{pkgname}
+                                $.macro_simple_expansion, // Simple macro: %pkgname
+                                $.identifier, // Simple identifier: Carp, pytest
+                                $.word // Complex: x86-64, glib-2.0, golang.org/x/arch
+                            )
                         )
                     ),
                     ')'

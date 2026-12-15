@@ -6034,33 +6034,41 @@
             }
           },
           {
-            "type": "FIELD",
-            "name": "content",
-            "content": {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "nested_qualified_dependency"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "macro_expansion"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "macro_simple_expansion"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "identifier"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "word"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "content",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "nested_qualified_dependency"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "macro_expansion"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "macro_simple_expansion"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "identifier"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "word"
+                    }
+                  ]
                 }
-              ]
-            }
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
           },
           {
             "type": "STRING",

@@ -247,3 +247,18 @@ Requires(postuntrans): coreutils
       (qualifier))
     (dependency
       (word))))
+
+===============================================================================
+Provides (empty qualifier)
+===============================================================================
+
+Provides: deprecated()
+
+-------------------------------------------------------------------------------
+
+(spec
+  (preamble_tag
+    (dependency_tag)
+    (qualified_dependency
+      (word)
+      (dependency_qualifier))))
