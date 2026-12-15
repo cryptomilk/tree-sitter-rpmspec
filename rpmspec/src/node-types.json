@@ -1215,6 +1215,16 @@
     }
   },
   {
+    "type": "changelog_author",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "changelog_date",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "changelog_entry",
     "named": true,
     "fields": {},
@@ -1223,7 +1233,61 @@
       "required": true,
       "types": [
         {
+          "type": "changelog_header",
+          "named": true
+        },
+        {
           "type": "string",
+          "named": true
+        },
+        {
+          "type": "string_content",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "changelog_header",
+    "named": true,
+    "fields": {
+      "author": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "changelog_author",
+            "named": true
+          }
+        ]
+      },
+      "date": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "changelog_date",
+            "named": true
+          }
+        ]
+      },
+      "version": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "changelog_version",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "email",
           "named": true
         },
         {
@@ -6962,6 +7026,10 @@
   {
     "type": "caps",
     "named": false
+  },
+  {
+    "type": "changelog_version",
+    "named": true
   },
   {
     "type": "check",

@@ -3202,7 +3202,7 @@ module.exports = grammar({
         changelog_entry: ($) =>
             seq(
                 '*',
-                $.string_content,
+                choice($.changelog_header, $.string_content),
                 /\n/,
                 repeat(
                     choice(
@@ -3219,6 +3219,57 @@ module.exports = grammar({
                     )
                 )
             ),
+
+        // Tue May 31 2016 Adam Miller <adam@example.com> - 0.1-1
+        // Without an <email>, the version needs a '-' to end the author name
+        changelog_header: ($) =>
+            seq(
+                field('date', $.changelog_date),
+                optional(
+                    choice(
+                        seq(
+                            field('author', $.changelog_author),
+                            optional(
+                                seq('-', field('version', $.changelog_version))
+                            )
+                        ),
+                        seq(
+                            optional(field('author', $.changelog_author)),
+                            $.email,
+                            optional(
+                                seq(
+                                    optional('-'),
+                                    field('version', $.changelog_version)
+                                )
+                            )
+                        ),
+                        seq('-', field('version', $.changelog_version))
+                    )
+                ),
+                optional($.string_content)
+            ),
+
+        // Mon Jun 6 2016, or Thu Oct  6 06:48:39 CEST 2016
+        changelog_date: (_) =>
+            seq(
+                // Regexes, not keywords, so non-dates fall back to text
+                token(prec(1, /(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[ \t]/)),
+                token(
+                    prec(1, /Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec/)
+                ),
+                token(prec(1, /\d{1,2}/)),
+                optional(
+                    seq(
+                        token(prec(1, /\d{1,2}:\d{2}:\d{2}/)),
+                        token(prec(1, /[A-Za-z+-][A-Za-z0-9+:-]*/))
+                    )
+                ),
+                token(prec(1, /\d{4}/))
+            ),
+
+        changelog_author: (_) => repeat1(token(prec(1, /[^\s<>-][^\s<>]*/))),
+
+        changelog_version: (_) => token(prec(1, /[^\s<>-][^\s]*/)),
 
         ///////////////////////////////////////////////////////////////////////
         // Special Macros (%autosetup, %autopatch, %setup, ...)

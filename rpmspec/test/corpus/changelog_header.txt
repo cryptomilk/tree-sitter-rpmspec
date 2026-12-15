@@ -1,0 +1,219 @@
+===============================================================================
+Changelog header (extended date with time and timezone)
+===============================================================================
+
+%changelog
+* Thu Oct  6 06:48:39 CEST 2016 Alice <alice@alice.com> - 1.0-1
+- rebuild
+
+-------------------------------------------------------------------------------
+
+(spec
+  (changelog
+    (changelog_entry
+      (changelog_header
+        (changelog_date)
+        (changelog_author)
+        (email)
+        (changelog_version))
+      (string
+        (string_content)))))
+
+===============================================================================
+Changelog header (padded day)
+===============================================================================
+
+%changelog
+* Sun Oct  4 2026 Alice <alice@alice.com> - 1.0-1.fc45
+- rebuild
+
+-------------------------------------------------------------------------------
+
+(spec
+  (changelog
+    (changelog_entry
+      (changelog_header
+        (changelog_date)
+        (changelog_author)
+        (email)
+        (changelog_version))
+      (string
+        (string_content)))))
+
+===============================================================================
+Changelog header (epoch and pre/post release versions)
+===============================================================================
+
+%changelog
+* Wed Oct 28 2026 Alice <alice@alice.com> - 2:1.0~rc1-1
+- rebuild
+
+* Mon Sep 28 2026 Alice <alice@alice.com> - 1.0^20260928git1234abc-2
+- rebuild
+
+-------------------------------------------------------------------------------
+
+(spec
+  (changelog
+    (changelog_entry
+      (changelog_header
+        (changelog_date)
+        (changelog_author)
+        (email)
+        (changelog_version))
+      (string
+        (string_content)))
+    (changelog_entry
+      (changelog_header
+        (changelog_date)
+        (changelog_author)
+        (email)
+        (changelog_version))
+      (string
+        (string_content)))))
+
+===============================================================================
+Changelog header (name only)
+===============================================================================
+
+%changelog
+* Tue Sep 29 2026 Alice - 1.0-1
+- rebuild
+
+* Mon Sep 28 2026 Alice Bob
+- rebuild
+
+-------------------------------------------------------------------------------
+
+(spec
+  (changelog
+    (changelog_entry
+      (changelog_header
+        (changelog_date)
+        (changelog_author)
+        (changelog_version))
+      (string
+        (string_content)))
+    (changelog_entry
+      (changelog_header
+        (changelog_date)
+        (changelog_author))
+      (string
+        (string_content)))))
+
+===============================================================================
+Changelog header (bare email)
+===============================================================================
+
+%changelog
+* Wed Sep 30 2026 alice@alice.com - 1.0-1
+- rebuild
+
+-------------------------------------------------------------------------------
+
+(spec
+  (changelog
+    (changelog_entry
+      (changelog_header
+        (changelog_date)
+        (changelog_author)
+        (changelog_version))
+      (string
+        (string_content)))))
+
+===============================================================================
+Changelog header (no author)
+===============================================================================
+
+%changelog
+* Wed Sep 30 2026 - 1.0-1
+- rebuild
+
+-------------------------------------------------------------------------------
+
+(spec
+  (changelog
+    (changelog_entry
+      (changelog_header
+        (changelog_date)
+        (changelog_version))
+      (string
+        (string_content)))))
+
+===============================================================================
+Changelog header (text after version)
+===============================================================================
+
+%changelog
+* Wed Sep 30 2026 Alice <alice@alice.com> - 1.0-1 (bootstrap)
+- rebuild
+
+-------------------------------------------------------------------------------
+
+(spec
+  (changelog
+    (changelog_entry
+      (changelog_header
+        (changelog_date)
+        (changelog_author)
+        (email)
+        (changelog_version)
+        (string_content))
+      (string
+        (string_content)))))
+
+===============================================================================
+Changelog header (not a date, falls back to text)
+===============================================================================
+
+%changelog
+* someone forgot the date
+- rebuild
+
+-------------------------------------------------------------------------------
+
+(spec
+  (changelog
+    (changelog_entry
+      (string_content)
+      (string
+        (string_content)))))
+
+===============================================================================
+Changelog header (misspelled weekday, falls back to text)
+===============================================================================
+
+%changelog
+* Thursday Oct 29 2026 Alice
+- rebuild
+
+-------------------------------------------------------------------------------
+
+(spec
+  (changelog
+    (changelog_entry
+      (string_content)
+      (string
+        (string_content)))))
+
+===============================================================================
+Changelog header (numeric timezone)
+===============================================================================
+
+%changelog
+* Wed Oct  7 13:49:30 +08 2020 Alice <alice@alice.com> - 2.0.7-1
+- rebuild
+
+-------------------------------------------------------------------------------
+
+(spec
+  (changelog
+    (changelog_entry
+      (changelog_header
+        (changelog_date)
+        (changelog_author)
+        (email)
+        (changelog_version))
+      (string
+        (string_content)))))
+
