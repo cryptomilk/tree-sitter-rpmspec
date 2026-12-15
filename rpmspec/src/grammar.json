@@ -9606,19 +9606,18 @@
               "type": "SEQ",
               "members": [
                 {
-                  "type": "TOKEN",
+                  "type": "STRING",
+                  "value": "%config"
+                },
+                {
+                  "type": "IMMEDIATE_TOKEN",
                   "content": {
-                    "type": "SEQ",
-                    "members": [
-                      {
-                        "type": "STRING",
-                        "value": "%config"
-                      },
-                      {
-                        "type": "STRING",
-                        "value": "("
-                      }
-                    ]
+                    "type": "PREC",
+                    "value": 1,
+                    "content": {
+                      "type": "STRING",
+                      "value": "("
+                    }
                   }
                 },
                 {

@@ -3038,7 +3038,8 @@ module.exports = grammar({
                 choice(
                     // %config( forces parsing of options
                     seq(
-                        token(seq('%config', '(')),
+                        '%config',
+                        token.immediate(prec(1, '(')),
                         commaSep1($.config_option),
                         ')'
                     ),

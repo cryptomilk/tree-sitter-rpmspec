@@ -189,6 +189,9 @@
   "%readme"
 ] @keyword.type
 
+; %config options: noreplace, missingok
+(config_option) @variable.parameter
+
 ; =============================================================================
 ; CHANGELOG
 ; =============================================================================
