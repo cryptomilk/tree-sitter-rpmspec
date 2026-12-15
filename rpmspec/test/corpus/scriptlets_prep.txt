@@ -195,6 +195,39 @@ Prep Section (%setup with combined flags)
         argument: (macro_option)))))
 
 ===============================================================================
+Prep Section (%setup with getopt-combined flags)
+===============================================================================
+
+%prep
+%setup -qc
+%setup -qcT
+%setup -qa1
+%setup -q -T -b %{bootstrap_source}
+
+-------------------------------------------------------------------------------
+
+(spec
+  (prep_scriptlet
+    (section_prep)
+    (script_block
+      (setup_macro
+        (builtin)
+        argument: (macro_option))
+      (setup_macro
+        (builtin)
+        argument: (macro_option))
+      (setup_macro
+        (builtin)
+        argument: (macro_option))
+      (setup_macro
+        (builtin)
+        argument: (macro_option)
+        argument: (macro_option)
+        argument: (macro_option
+          number: (macro_expansion
+            (identifier)))))))
+
+===============================================================================
 Prep Section (%autosetup basic)
 ===============================================================================
 
@@ -338,6 +371,38 @@ Prep Section (%autosetup with dotted version in directory)
             (macro_expansion
               (identifier))))
         argument: (macro_option)))))
+
+===============================================================================
+Prep Section (%autosetup with -b N and combined flags)
+===============================================================================
+
+%prep
+%autosetup -p1 -b 1
+%autosetup -cp1
+%autosetup -N -T -b0 -n src
+
+-------------------------------------------------------------------------------
+
+(spec
+  (prep_scriptlet
+    (section_prep)
+    (script_block
+      (autosetup_macro
+        (builtin)
+        argument: (macro_option)
+        argument: (macro_option
+          number: (integer)))
+      (autosetup_macro
+        (builtin)
+        argument: (macro_option))
+      (autosetup_macro
+        (builtin)
+        argument: (macro_option)
+        argument: (macro_option)
+        argument: (macro_option)
+        argument: (macro_option
+          directory: (directory
+            (identifier)))))))
 
 ===============================================================================
 Prep Section (%autopatch basic)
@@ -499,6 +564,29 @@ Prep Section (%patch with string options)
           (integer))
         (macro_option
           (word))))))
+
+===============================================================================
+Prep Section (%patch with -d DIR)
+===============================================================================
+
+%prep
+%patch -P 0 -p0 -d %{name}/certs
+
+-------------------------------------------------------------------------------
+
+(spec
+  (prep_scriptlet
+    (section_prep)
+    (script_block
+      (patch_macro
+        (builtin)
+        argument: (macro_option
+          value: (integer))
+        argument: (macro_option)
+        argument: (macro_option
+          value: (directory
+            (macro_expansion
+              (identifier))))))))
 
 ===============================================================================
 Prep Section (%patch complex combination)

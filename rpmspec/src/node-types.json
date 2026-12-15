@@ -3918,6 +3918,10 @@
           {
             "type": "integer",
             "named": true
+          },
+          {
+            "type": "macro_expansion",
+            "named": true
           }
         ]
       },
@@ -3927,6 +3931,10 @@
         "types": [
           {
             "type": "_primary_expression",
+            "named": true
+          },
+          {
+            "type": "directory",
             "named": true
           }
         ]

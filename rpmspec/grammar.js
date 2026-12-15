@@ -89,6 +89,11 @@ const SPECIAL_CHARACTERS = [
  */
 const PACKAGE_NAME_SPECIAL_CHARS = [...SPECIAL_CHARACTERS, '&', '=', ','];
 
+// Single-letter %setup and %autosetup flags without a value. rpm parses
+// these with getopt, so they can be combined (-qc, -qcT, -cp1)
+const SETUP_FLAGS = ['c', 'C', 'D', 'T', 'q'];
+const AUTOSETUP_FLAGS = ['v', 'N', 'c', 'C', 'D', 'T'];
+
 /**
  * Creates a build scriptlet rule with -a (append) and -p (prepend) options
  *
@@ -3284,7 +3289,7 @@ module.exports = grammar({
                 alias('setup', $.builtin),
                 repeat(
                     choice(
-                        // Simple flags: -c, -C, -D, -T, -q
+                        // Simple flags: -c, -C, -D, -T, -q (or combined, like -qcT)
                         field('argument', alias($._setup_flag, $.macro_option)),
                         // Source options: -a N, -b N
                         field(
@@ -3301,18 +3306,32 @@ module.exports = grammar({
                 /\n/
             ),
 
-        // Simple setup flags (no parameters)
+        // Simple setup flags (no parameters), alone or combined (-qc, -qcT)
         // Must be tokens so they only match with whitespace separation
-        _setup_flag: (_) => token(choice('-c', '-C', '-D', '-T', '-q')),
+        _setup_flag: (_) => token(seq('-', repeat1(choice(...SETUP_FLAGS)))),
 
         // Setup options that take a source number parameter
+        // Supports combined flags before -a/-b (-qa1, -Tb 0)
         // -a/-b must be tokens to require whitespace separation
         _setup_source_option: ($) =>
             choice(
-                token(seq('-', choice('a', 'b'), /[0-9]+/)), // -a4, -b4
+                token(
+                    seq(
+                        '-',
+                        repeat(choice(...SETUP_FLAGS)),
+                        choice('a', 'b'),
+                        /[0-9]+/
+                    )
+                ), // -a4, -b4
                 seq(
-                    token(seq('-', choice('a', 'b'))), // -a: unpack after cd, -b: unpack before cd
-                    field('number', $.integer)
+                    token(
+                        seq(
+                            '-',
+                            repeat(choice(...SETUP_FLAGS)),
+                            choice('a', 'b')
+                        )
+                    ), // -a: unpack after cd, -b: unpack before cd
+                    field('number', choice($.integer, $.macro_expansion))
                 ) // -a 4, -b 4
             ),
 
@@ -3327,25 +3346,25 @@ module.exports = grammar({
         // -n must be a token to require whitespace separation
         _setup_name_option: ($) =>
             seq(
-                token(seq('-', repeat(choice('c', 'C', 'D', 'T', 'q')), 'n')),
+                token(seq('-', repeat(choice(...SETUP_FLAGS)), 'n')),
                 field('directory', $._setup_directory)
             ),
 
         // %autosetup macro: automated source unpacking and patch application
         // Syntax: %autosetup [options]
-        // Options: -v, -N, -c, -C, -D, -T, -a N, -b, -n DIR, -p N, -S <vcs>
+        // Options: -v, -N, -c, -C, -D, -T, -a N, -b N, -n DIR, -p N, -S <vcs>
         autosetup_macro: ($) =>
             seq(
                 '%',
                 alias('autosetup', $.builtin),
                 repeat(
                     choice(
-                        // Flags: -v, -N, -c, -C, -D, -T, -b
+                        // Flags: -v, -N, -c, -C, -D, -T (or combined, like -cN)
                         field(
                             'argument',
                             alias($._autosetup_flag, $.macro_option)
                         ),
-                        // Source: -a N
+                        // Source: -a N, -b N
                         field(
                             'argument',
                             alias($._autosetup_source_option, $.macro_option)
@@ -3370,17 +3389,33 @@ module.exports = grammar({
                 /\n/
             ),
 
-        // Autosetup flags (no parameters)
+        // Autosetup flags (no parameters), alone or combined (-cN)
         // Must be tokens so they only match with whitespace separation
         _autosetup_flag: (_) =>
-            token(choice('-v', '-N', '-c', '-C', '-D', '-T', '-b')),
+            token(seq('-', repeat1(choice(...AUTOSETUP_FLAGS)))),
 
-        // Autosetup source option: -a N
-        // -a must be a token to require whitespace separation
+        // Autosetup source option: -a N, -b N (also after combined flags)
+        // -a/-b must be tokens to require whitespace separation
         _autosetup_source_option: ($) =>
             choice(
-                token(seq('-', 'a', /[0-9]+/)), // -a4
-                seq(token(seq('-', 'a')), field('number', $.integer)) // -a 4
+                token(
+                    seq(
+                        '-',
+                        repeat(choice(...AUTOSETUP_FLAGS)),
+                        choice('a', 'b'),
+                        /[0-9]+/
+                    )
+                ), // -a4, -b1
+                seq(
+                    token(
+                        seq(
+                            '-',
+                            repeat(choice(...AUTOSETUP_FLAGS)),
+                            choice('a', 'b')
+                        )
+                    ),
+                    field('number', choice($.integer, $.macro_expansion))
+                ) // -a 4, -b 1
             ),
 
         // Autosetup name option: -n DIR (or combined forms like -qn, -cqn, etc.)
@@ -3388,22 +3423,21 @@ module.exports = grammar({
         // -n must be a token to require whitespace separation
         _autosetup_name_option: ($) =>
             seq(
-                token(
-                    seq(
-                        '-',
-                        repeat(choice('v', 'N', 'c', 'C', 'D', 'T', 'b')),
-                        'n'
-                    )
-                ),
+                token(seq('-', repeat(choice(...AUTOSETUP_FLAGS)), 'n')),
                 field('directory', $._setup_directory)
             ),
 
-        // Autosetup patch option: -p N
+        // Autosetup patch option: -p N (also after combined flags, like -cp1)
         // -p must be a token to require whitespace separation
         _autosetup_patch_option: ($) =>
             choice(
-                token(seq('-', 'p', /[0-9]+/)), // -p1
-                seq(token(seq('-', 'p')), field('value', $.integer)) // -p 1
+                token(
+                    seq('-', repeat(choice(...AUTOSETUP_FLAGS)), 'p', /[0-9]+/)
+                ), // -p1
+                seq(
+                    token(seq('-', repeat(choice(...AUTOSETUP_FLAGS)), 'p')),
+                    field('value', $.integer)
+                ) // -p 1
             ),
 
         // Autosetup VCS option: -S <vcs>
@@ -3507,10 +3541,15 @@ module.exports = grammar({
                                 'argument',
                                 alias($._patch_option_number, $.macro_option)
                             ),
-                            // String options: -b SUF, -d DIR, -o FILE, -z SUF
+                            // String options: -b SUF, -o FILE, -z SUF
                             field(
                                 'argument',
                                 alias($._patch_option_string, $.macro_option)
+                            ),
+                            // Directory option: -d DIR
+                            field(
+                                'argument',
+                                alias($._patch_option_directory, $.macro_option)
                             ),
                             // Positional patch numbers
                             alias($._patch_argument, $.macro_argument)
@@ -3549,12 +3588,16 @@ module.exports = grammar({
                 '-',
                 choice(
                     'b', // Backup with suffix
-                    'd', // Change to directory before patching
                     'o', // Send output to file
                     'z' // Same as -b
                 ),
                 field('value', $._primary_expression)
             ),
+
+        // Patch directory option: -d DIR, change to DIR before patching
+        // Same directory value as %setup -n, so %{name}/certs works
+        _patch_option_directory: ($) =>
+            seq('-', 'd', field('value', $._setup_directory)),
 
         ///////////////////////////////////////////////////////////////////////
         // LITERAL VALUES - NUMBERS, VERSIONS, AND STRINGS
