@@ -65,6 +65,8 @@
   name: (_) @module)
 (dependency
   (word) @module)
+(version_dependency
+  (word) @module)
 
 ; Source tag file paths
 (preamble_tag
@@ -151,6 +153,13 @@
 ; Prep macros (%setup, %autosetup, %patch, %autopatch)
 ; -----------------------------------------------------------------------------
 
+[
+  (setup_macro "%" @punctuation.special)
+  (autosetup_macro "%" @punctuation.special)
+  (autopatch_macro "%" @punctuation.special)
+  (patch_macro "%" @punctuation.special)
+]
+
 ; All prep macros use macro_option for their options via argument: field
 [
   (setup_macro argument: (macro_option) @variable.parameter)
@@ -233,6 +242,11 @@
   "%" @punctuation.special
   (special_macro) @constant.macro)
 
+; Option references in parametric macro bodies: %-f, %-f*
+(macro_simple_expansion
+  "%" @punctuation.special
+  (macro_option))
+
 ; -----------------------------------------------------------------------------
 ; Parametric macro expansion (%name [options] [arguments])
 ; -----------------------------------------------------------------------------
@@ -314,6 +328,18 @@
   "undefined"
 ] @keyword.operator
 
+; %{with foo}, %{defined foo}
+[
+  (with_operator
+    "%{" @punctuation.special
+    (identifier) @constant.macro
+    "}" @punctuation.special)
+  (defined_operator
+    "%{" @punctuation.special
+    (identifier) @constant.macro
+    "}" @punctuation.special)
+]
+
 ; =============================================================================
 ; LITERALS AND OPERATORS
 ; =============================================================================
@@ -331,6 +357,20 @@
 
 ; Comments
 (comment) @comment
+
+; Inline %{dnl ...} comments
+((builtin) @comment
+  (#eq? @comment "dnl"))
+
+((macro_expansion
+  "%{" @comment
+  (builtin) @_dnl)
+  (#eq? @_dnl "dnl"))
+
+((macro_expansion
+  (builtin) @_dnl
+  _ @comment)
+  (#eq? @_dnl "dnl"))
 
 ; Comparison and logical operators
 [
