@@ -1848,6 +1848,8 @@ module.exports = grammar({
                 'postun', // After package removal
                 'pretrans', // Before transaction (all packages)
                 'posttrans', // After transaction (all packages)
+                'preuntrans', // Before removal transaction
+                'postuntrans', // After removal transaction
                 'verify', // During package verification
                 'interp', // Script interpreter dependency
                 'meta' // Meta-dependency (not runtime)

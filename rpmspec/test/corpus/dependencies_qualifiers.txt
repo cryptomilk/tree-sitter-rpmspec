@@ -226,3 +226,24 @@ Recommends: plain
     (dependency_tag)
     (dependency
       (word))))
+
+===============================================================================
+Requires (preuntrans and postuntrans qualifiers)
+===============================================================================
+
+Requires(preuntrans): coreutils
+Requires(postuntrans): coreutils
+
+-------------------------------------------------------------------------------
+
+(spec
+  (preamble_tag
+    (dependency_tag
+      (qualifier))
+    (dependency
+      (word)))
+  (preamble_tag
+    (dependency_tag
+      (qualifier))
+    (dependency
+      (word))))
