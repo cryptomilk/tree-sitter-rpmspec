@@ -3595,6 +3595,16 @@
           }
         ]
       },
+      "option": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "macro_option",
+            "named": true
+          }
+        ]
+      },
       "value": {
         "multiple": true,
         "required": true,

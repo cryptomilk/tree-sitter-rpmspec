@@ -25,6 +25,34 @@ Macros (%global)
     (word)))
 
 ===============================================================================
+Macros (%define with -e, -g and -eg options)
+===============================================================================
+
+%define -e expanded %{major}.%{minor}
+%define -g global_define value
+%define -eg eg_define value
+
+-------------------------------------------------------------------------------
+
+(spec
+  (macro_definition
+    option: (macro_option)
+    name: (identifier)
+    value: (macro_expansion
+      (identifier))
+    value: (word)
+    value: (macro_expansion
+      (identifier)))
+  (macro_definition
+    option: (macro_option)
+    name: (identifier)
+    value: (word))
+  (macro_definition
+    option: (macro_option)
+    name: (identifier)
+    value: (word)))
+
+===============================================================================
 Macros (%global positive integer)
 ===============================================================================
 

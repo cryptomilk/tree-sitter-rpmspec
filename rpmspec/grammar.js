@@ -940,6 +940,13 @@ module.exports = grammar({
                     '%',
                     $._macro_define,
                     token.immediate(BLANK),
+                    // -e expands the body now, -g defines globally (rpm >= 6.1)
+                    optional(
+                        field(
+                            'option',
+                            alias(token(prec(1, /-[eg]+/)), $.macro_option)
+                        )
+                    ),
                     field('name', alias($.macro_name, $.identifier)),
                     optional($.parametric_options),
                     // Space is required after name/opts, but may be consumed by extras
